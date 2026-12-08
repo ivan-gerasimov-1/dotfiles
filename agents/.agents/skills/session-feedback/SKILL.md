@@ -1,6 +1,6 @@
 ---
 name: session-feedback
-description: Review the current session for what went well, what went wrong and what to change next time. Three one-line items per section, each grounded in something that happened in the session; the «next time» items point at the skill or file to patch and are numbered so Ivan can answer `<n>. fix`. Use at «analyze the session», «фидбек по сессии», «разбор сессии», «что было плохо», «ретро сессии», «/session-feedback».
+description: Review the current session: what went well, what went wrong, and numbered fixes to skills or files for next time.
 allowed-tools: Read, Bash, Grep, Glob, Edit, Write, ArtifactData, ToolSearch
 ---
 
