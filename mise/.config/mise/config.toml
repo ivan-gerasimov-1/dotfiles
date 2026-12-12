@@ -26,3 +26,6 @@ pnpm = "11.3.0"
 "aqua:starship/starship" = "latest"
 "aqua:sxyazi/yazi" = "latest"
 "aqua:tree-sitter/tree-sitter" = "latest"
+
+[env]
+MISE_BREW_CASK_OPT_APPDIR = "{{env.HOME}}/Applications"
