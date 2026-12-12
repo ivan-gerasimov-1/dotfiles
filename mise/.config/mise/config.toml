@@ -29,3 +29,6 @@ pnpm = "11.3.0"
 
 [env]
 MISE_BREW_CASK_OPT_APPDIR = "{{env.HOME}}/Applications"
+
+[bootstrap.packages]
+"brew-cask:rex-app" = "1.0.0,2275"
