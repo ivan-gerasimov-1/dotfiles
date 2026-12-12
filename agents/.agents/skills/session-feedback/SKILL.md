@@ -1,6 +1,6 @@
 ---
 name: session-feedback
-description: Review the current session: what went well, what went wrong, and numbered fixes to skills or files for next time.
+description: "Review the current session: what went well, what went wrong, and numbered fixes to skills or files for next time."
 allowed-tools: Read, Bash, Grep, Glob, Edit, Write, ArtifactData, ToolSearch
 ---
 
