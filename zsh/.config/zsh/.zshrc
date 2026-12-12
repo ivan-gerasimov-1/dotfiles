@@ -19,10 +19,6 @@ setopt HIST_VERIFY
 
 # 3rd party tools config
 
-# fnm owns Node.js; mise owns the other CLI tools.
-# fnm: not cached, the output holds a per-session path (FNM_MULTISHELL_PATH)
-eval "$(fnm env --use-on-cd --version-file-strategy=recursive --log-level=error)"
-
 # mise: activate before initializing the tools it manages.
 if (( $+commands[mise] )); then
   eval "$(mise activate zsh)"

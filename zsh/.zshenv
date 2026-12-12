@@ -39,10 +39,6 @@ else
 fi
 path=("$PNPM_HOME/bin" $path)
 
-# fnm: the default Node for every shell, scripts and agents included.
-# Interactive shells put their own per-session path in front (`fnm env` in .zshrc).
-path=("$XDG_DATA_HOME/fnm/aliases/default/bin" $path)
-
 # PI Coding Agent
 export PI_CODING_AGENT_DIR="$XDG_CONFIG_HOME/pi"
 export PI_CODING_AGENT_SESSION_DIR="$XDG_STATE_HOME/pi/sessions"

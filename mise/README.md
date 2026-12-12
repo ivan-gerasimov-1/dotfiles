@@ -1,17 +1,17 @@
 # CLI-инструменты в Linux
 
-mise управляет пользовательскими CLI, apt — ОС и сервисами. Эта конфигурация
-предназначена для Linux; на macOS используется Homebrew.
+Эта инструкция описывает настройку Linux: mise управляет пользовательскими CLI,
+apt — ОС и сервисами. Node.js и pnpm управляются через mise и в Linux, и в macOS.
 
 ## Кто чем управляет
 
 | Менеджер | Приложения |
 | --- | --- |
-| mise / aqua | bat, btop, Caddy CLI, Codex, delta, eza, fd, fnm, fzf, GitHub CLI, herdr, jq, lazygit, Neovim, Pi, ripgrep, starship, tree-sitter, Worktrunk, Yazi, zoxide |
+| mise | Node.js (с npm), pnpm |
+| mise / aqua | bat, btop, Caddy CLI, Codex, delta, eza, fd, fzf, GitHub CLI, herdr, jq, lazygit, Neovim, Pi, ripgrep, starship, tree-sitter, Worktrunk, Yazi, zoxide |
 | apt + Git Core PPA | Git |
 | apt + репозитории разработчиков | Docker, Tailscale |
 | Ubuntu apt | Системные пакеты, zsh, GNU Stow, build-essential |
-| fnm | Node.js LTS; npm обновляется внутри выбранной установки Node |
 
 `latest` выбирает стабильные релизы, но не включает автообновление. Aqua скачивает
 готовые бинарники и проверяет их способом, указанным в рецепте. Сам mise также требует обновления.
@@ -59,7 +59,6 @@ Apt сравнивает версии только с подключёнными
 mise self-update
 mise upgrade --global
 sudo apt upgrade          # Перед подтверждением — проверка списка, особенно сервисов.
-npm install -g npm@latest # Для текущей установки Node.
 ```
 
 Pi установлен из официального standalone-релиза через `aqua:earendil-works/pi`.
@@ -73,13 +72,11 @@ pi update --models
 
 Ссылки `~/.local/bin/pi` и `~/.config/pi/bin/pi` ведут на shim mise.
 
-Для перехода на последнюю Node.js LTS и обновления npm:
+Node.js и pnpm закреплены в `mise/.config/mise/config.toml`. Чтобы обновить их
+до текущей Node.js LTS и последнего стабильного pnpm и закрепить новые версии:
 
 ```sh
-fnm install --lts
-fnm use --lts
-fnm default "$(node --version)"
-npm install -g npm@latest
+mise use --global --pin node@lts pnpm@latest
 ```
 
 Версия Node из проекта имеет приоритет. После обновлений требуется перезапуск
